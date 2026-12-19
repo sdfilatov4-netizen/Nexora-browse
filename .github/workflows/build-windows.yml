@@ -1,0 +1,37 @@
+
+name: Build Nexora for Windows
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.405
+
+      - name: Restore
+        run: dotnet restore NEXORA.csproj -r win-x64 --locked-mode
+
+      - name: Build EXE
+        run: dotnet publish NEXORA.csproj -c Release -r win-x64 --self-contained true --no-restore -o publish
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexora-Windows-x64
+          path: publish/Nexora.exe
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.gz binary
+*.ttf binary
+*.ico binary
+filters/*.txt -text
+licenses/*.txt -text
+ui/OFL.txt -text

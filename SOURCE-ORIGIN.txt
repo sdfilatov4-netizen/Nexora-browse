@@ -1,0 +1,3 @@
+NEXORA is rebranded and adapted from the NEXORA-source.zip archive supplied by the user in this conversation.
+The original project documentation states that no separate license was selected for NEXORA's own application code.
+Third-party notices and licenses are retained. Obtain permission from the original author before public redistribution.

@@ -1,0 +1,17 @@
+/* Local cosmetic filters. No script polling or mutation observers. */
+ins.adsbygoogle,amp-ad,amp-embed[type="taboola"],ad-slot,ad-unit,google-ad,
+iframe[id^="google_ads_iframe"],iframe[id^="aswift_"],iframe[src*="//ads.adfox.ru/"],
+[id^="div-gpt-ad-"],[id^="yandex_rtb_"],[id^="yandex_ad_"],[id^="adfox_"],
+[data-ad-client^="ca-pub-"],[data-ad-slot][data-ad-format],[data-ad-unit-path],
+[data-advertisement-id],[data-testid="ad-container"],[data-testid="ad-slot"],[data-ad-placeholder],
+.advertisement,.advertising-banner,.ad-container,.ad-slot,.ad-banner,.ad-unit,.ad-wrapper,
+.advert-block,.adv-block,.adfox-banner,.yandex-rtb,.adsbygoogle,.sponsored-ad,
+#advertisement,#ad-banner,#ad-container,#sponsored-links,.commercial-unit-desktop-top,
+ytd-ad-slot-renderer,ytd-display-ad-renderer,ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,ytd-in-feed-ad-layout-renderer,ytd-banner-promo-renderer,
+ytd-action-companion-ad-renderer,ytd-companion-slot-renderer,ytm-promoted-sparkles-web-renderer,
+#player-ads,#masthead-ad,.ytp-ad-overlay-container,shreddit-ad-post,
+.ads_ad_box,.ads_ad_box2,.ads_promoted_post,
+[aria-label="Advertisement"][role="complementary"],[aria-label="Реклама"][role="complementary"]{
+ display:none!important
+}

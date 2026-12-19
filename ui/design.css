@@ -1,0 +1,136 @@
+/* Contrast on the dark shell stays independent of the chosen decorative gradient. */
+#rail .brand,#rail .brand:is(:hover,:focus,:focus-visible,:active),#rail .brand svg{
+ background:none;border:0;outline:0;box-shadow:none;filter:none;stroke:none
+}
+#rail .brand:focus-visible svg{transform:scale(1.13)}
+#rail button[data-go=game][aria-pressed=true],#rail button[data-go=game][aria-pressed=true]:hover{
+ color:var(--accent);border:0;box-shadow:none;background:none;corner-shape:round;overflow:visible
+}
+#rail button[data-go=game][aria-pressed=true] svg{width:24px;height:24px;stroke:url(#tint);stroke-width:2}
+#rail button[data-go=game][aria-pressed=true]::after{content:"";position:absolute;bottom:2px;left:calc(50% - 7px);width:14px;height:3px;border-radius:4px;background:var(--grad)}
+#rail .brand::before,#rail .brand::after{content:none}
+#rail .brand svg use{stroke:none}
+#tools button:not(:disabled):hover,#tools [data-go=menu].active,
+#windowKeys .sys:not([data-go=quit]):hover,#addTab:hover,
+#rail button:not(.brand):hover,#rail button.active{
+ color:#fff;background:color-mix(in srgb,var(--accent) 23%,#0a1422);
+ border-color:color-mix(in srgb,var(--accent) 46%,transparent)
+}
+#tools [data-go=menu]:is(:hover,.active) svg{color:#fff;stroke:currentColor}
+#windowKeys [data-go=quit]:hover{background:#b82143;color:white}
+#tools .directions button:hover:before{display:none}
+#tools [data-go=menu],#addTab{transition:background-color .15s,transform .15s}
+#tools button:focus-visible,#rail button:not(.brand):focus-visible,.tab:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#rail .active:before{left:-8px}
+#panel .group button:hover,#panel .jumps button:hover,.fileTabs button:hover,#panel .secondary:hover{background:#ffffff14;color:#fff}
+#panel .group button.warn:hover{color:#ffbcca}
+#panel .jumps button:hover svg,#panel .menuitem:hover svg{color:white}
+#searchForm button[type=submit],#panel .primary,.sample{color:var(--onFill)}
+.darkFill #searchForm button[type=submit],.darkFill #panel .primary,.darkFill .sample{background:linear-gradient(#05091799,#05091799),var(--grad)}
+.darkFill .shieldToggle[aria-checked=true] i:after,.darkFill input[type=checkbox]:checked:before{background:white;box-shadow:0 0 0 1px #0f182bcc}
+.tab{padding-inline:12px;min-width:100px;cursor:pointer}
+.tab>span{pointer-events:none}
+#tabs .tab:not(.selected):hover{background-color:#ffffff12;color:white}
+#tabs .tab>.spin{pointer-events:none}
+#tabs .tab button{z-index:1}
+#tabs .tab button:hover{background:#ffffff20;color:white}
+.customForm #tabs .tab{border-radius:var(--tab-radius);corner-shape:var(--tab-corner)}
+.customForm :is(#tools,#rail,#windowKeys) button:not(.brand):not(#engine),
+.customForm #rail #pins button,.customForm #addTab,.customForm #themeBtn,.customForm #searchForm button[type=submit],
+.customForm #panel :is(.primary,.secondary,.jumps button,.menuitem,button.row,.markGrid button,.fileTabs button,#panelClose),
+.customForm .directions,.customForm #addressForm,.customForm #searchForm{
+ border-radius:var(--button-radius)!important;corner-shape:var(--button-corner);clip-path:none
+}
+body[data-tile] #shortcuts .tile i{border-radius:var(--tile-radius);corner-shape:var(--tile-corner)}
+.game #tools button[data-go=menu],.game #addTab{border-color:transparent}
+.game #searchForm:after{display:none}
+.game #addressForm:focus-within,.game #searchForm:focus-within{border-color:transparent;box-shadow:0 0 9px var(--flare)}
+.game #rail button.active:before{display:none}
+.game #rail button.active{box-shadow:inset 0 0 0 1px var(--edge)}
+.game .tab.selected,.game #themeBtn{color:#fff}
+.game #searchForm button[type=submit]{font-weight:600}
+[data-outlined]{position:relative}
+#tools [data-outlined],#windowKeys [data-outlined],#rail [data-outlined],#addressForm[data-outlined],#searchForm[data-outlined],.tile i[data-outlined],#themeBtn[data-outlined],#addTab[data-outlined]{
+ border-color:transparent!important
+}
+#tabs .tab[data-outlined]{box-shadow:none}
+.stroke{
+ position:absolute;inset:0;pointer-events:none;border-radius:inherit;corner-shape:inherit;
+ z-index:2;display:block;
+}
+.stroke:not(.compactFlow),.stroke.compactFlow::before{
+ overflow:hidden;padding:var(--thick);
+ background:linear-gradient(var(--tilt),var(--one),var(--two));
+ opacity:var(--alphaEdge);
+ mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+ mask-composite:exclude;
+}
+.stroke[data-paint=solid]{background:var(--one)}
+.stroke.compactFlow::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit
+}
+.stroke[data-paint=flow]:not(.compactFlow),.stroke.compactFlow::before{
+ background:linear-gradient(var(--tilt),color-mix(in srgb,var(--one) 59%,transparent),color-mix(in srgb,var(--two) 64%,transparent))
+}
+.stroke[data-paint=flow] em{
+ position:absolute;left:0;top:0;width:min(100%,var(--trail));height:min(100%,var(--trail));
+ opacity:var(--shine);transform:translate(-110%,-110%);
+ background:radial-gradient(ellipse closest-side,#fff 0%,color-mix(in srgb,var(--one) 45%,white) 22%,var(--one) 44%,var(--two) 68%,transparent 100%)
+}
+.stroke.compactFlow em{
+ width:32px;height:var(--thick);opacity:calc(var(--shine)*var(--alphaEdge));
+ background:linear-gradient(90deg,transparent,var(--two) 14%,#fff 42% 58%,var(--one) 86%,transparent)
+}
+#panel .sections{gap:0}
+.scopePicker{display:flex;padding:3px;gap:4px;background:#03070e80;border-radius:11px;margin:12px 0}
+#panel .scopePicker button{flex:1;padding:0 6px;font-size:13px;border-radius:8px;gap:5px}
+#panel .scopePicker button[aria-pressed=true]{color:var(--accent);background:var(--sel);font-weight:600}
+#panel .paintModes button{height:61px;flex-direction:column;gap:10px}
+.paintModes i{display:block;width:37px;height:4px;background:var(--grad);border-radius:8px}
+.paintModes [data-paint=off] i{border:1px dashed #9ba3b5;background:transparent}
+.paintModes [data-paint=solid] i{background:var(--a)}
+.paintModes [data-paint=flow] i{background:linear-gradient(90deg,var(--a),white 33%,var(--b) 56%,transparent)}
+#panel .fineTune{border-top:1px solid var(--line);margin-top:12px}
+.fineTune summary{cursor:pointer;font-size:13px;color:var(--accent);padding:14px 0}
+#panel .scopePicker+h3{margin-top:13px}
+#panel .forms i{width:45px;height:21px}
+#panel .scopePicker button:hover,.fineTune summary:hover{color:white}
+#panel .range{gap:6px}
+#panel .range input{cursor:pointer}
+#panel .group .range input{max-width:40%}
+.game #searchForm{box-shadow:0 0 7px var(--flare)}
+.game h1 svg{filter:none}
+.game h1{ text-shadow:2px 2px 0 #070710,0 0 9px var(--flare)}
+#searchForm{backdrop-filter:none}
+#addressForm{transition:border-color .15s,box-shadow .15s}
+@media(max-width:800px){#panel .sections button{font-size:11px}}
+#panel .sections button{padding:0 2px;min-width:0;font-size:13px}
+#panel .forms,#panel .paintModes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 11px}
+#panel .paintModes button,#panel .forms button{
+ padding:0 3px;border-radius:9px;color:#cad2df;border:1px solid var(--line);font-size:12px;background:#ffffff05
+}
+#panel .forms button{flex-direction:column;gap:6px;height:63px}
+.forms i{width:37px;height:17px;border-radius:5px;background:var(--sel);border:1.5px solid currentColor}
+.forms [data-variant=cut] i{border-radius:8px 1px;corner-shape:bevel}
+.forms [data-variant=square] i{border-radius:1px}
+.forms [data-variant=pill] i{border-radius:18px}
+#panel :is(.forms,.paintModes) button:hover{border-color:var(--accent);color:white}
+#panel :is(.forms,.paintModes) button[aria-pressed=true]{color:var(--accent);background:var(--sel);border-color:var(--accent)}
+.edgeSample{border-radius:14px;padding:20px;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 70% 50%,var(--sel),transparent 80%),#060d18}
+#edgePreview{display:flex;align-items:center;gap:10px;border-radius:14px;height:53px;padding:0 20px;width:min(100%,255px);background:#121c2c}
+.game #edgePreview{border-radius:var(--tab-radius);corner-shape:var(--tab-corner);background:#090c15}
+#edgePreview strong{font:700 15px Manrope}
+#edgePreview small{margin-left:auto;color:var(--dim);font-size:10px;letter-spacing:.07em}
+#panel [data-edge=target]{max-width:70%}
+#panel .range input{width:42%;max-width:42%;flex:none}
+#panel .range output{width:28px}
+#panel .row.colors{margin-top:0}
+@media(max-width:780px){
+ #panel .sections button,.forms button{font-size:12px}
+ #panel .row{font-size:13px}
+ #panel .range input{max-width:36%}
+}
+body:not(.mounted) #rail,body:not(.mounted) header,body:not(.mounted) main{transition:none}
+.full header,.full #rail{transition:none}
+

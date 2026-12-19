@@ -1,0 +1,59 @@
+#pins{display:flex;flex-direction:column;align-items:center;width:100%;gap:7px;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+#pins:empty{display:none}
+#rail #pins button{flex:none;background:#ffffff08;border:1px solid transparent}
+#rail #pins button.here,#rail #pins button:hover,#rail #pins button.drop{background:var(--sel);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+#rail #pins button.drop{transform:translateY(3px)}
+#rail #pinAdd{height:32px;width:32px;min-width:32px;border:1px dashed #ffffff47;border-radius:10px;color:var(--accent)}
+#rail #pinAdd:hover{background:var(--sel);border-color:var(--accent)}
+#rail #pinAdd svg{width:17px}
+#rail .space{min-height:0}
+#rail .line{flex:none}
+#rail #pins svg,#rail #pins img{width:22px;height:22px}
+#pins button>*,.tab>img,.tab>svg,.tab>.mono{pointer-events:none}
+#rail #pins img,.tile img,.markGrid img{border-radius:4px;object-fit:contain}
+.mono{display:inline-grid;flex:none;place-items:center;line-height:1;font-family:Manrope,sans-serif;font-style:normal;font-weight:800;width:23px;height:23px;min-width:0;border-radius:7px;font-size:13px;color:hsl(var(--h) 91% 87%);background:linear-gradient(140deg,hsl(var(--h) 56% 40%),hsl(var(--h) 54% 26%))}
+.tile i>.mono{background:none;color:var(--accent);font-size:23px}
+.tile img{width:48%;height:48%}
+.markGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(49px,1fr));gap:8px}
+.markGrid button{height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:#ffffff07}
+.markGrid button:hover,.markGrid button.active{border-color:var(--accent);background:var(--sel)}
+.markGrid img,.markGrid svg,.markGrid .mono{width:26px;height:26px}
+#markTools .group{padding:10px 12px}
+#markTools .trim{padding:6px;color:var(--accent);font-size:13px;font-weight:600}
+.pinPreview{display:flex;align-items:center;gap:12px;padding:18px 14px;margin:0 0 20px;border-radius:15px;background:linear-gradient(110deg,var(--sel),#ffffff04);font:700 16px Manrope;border:1px solid var(--line)}
+.pinPreview>svg,.pinPreview>img,.pinPreview .mono{width:32px;height:32px;color:var(--accent)}
+.tab{position:relative}
+.tab .mono{width:18px;height:18px;font-size:11px;border-radius:5px}
+.tab.dormant>:first-child{opacity:.55}
+.tab.dormant:after{content:"";position:absolute;right:4px;top:4px;background:var(--accent);width:5px;height:5px;border-radius:50%}
+.iconTabs #tabs .tab{flex:none;min-width:0;width:46px;justify-content:center;gap:4px;padding:0;cursor:pointer}
+.iconTabs #tabs .tab:has(button){width:66px}
+.iconTabs #tabs .tab>span{display:none}
+.iconTabs #tabs .tab>svg,.iconTabs #tabs .tab>img{width:19px;height:19px}
+.iconTabs #tabs .tab>.spin{display:flex}
+#tools #shield{height:86%;color:#96a4b9;border-radius:8px;padding:0 6px}
+#tools #shield svg{width:18px;height:18px}
+#tools #shield.on{color:var(--accent)}
+#addressForm{gap:4px}
+#status{margin-right:5px}
+.shieldHero{display:grid;justify-items:center;gap:7px;padding:21px 8px;border:1px solid var(--line);border-radius:17px;background:radial-gradient(ellipse at 50% 0%,var(--sel),transparent 90%)}
+.shieldHero svg{width:40px;height:40px;color:var(--accent)}
+.shieldHero strong{font:750 18px Manrope,sans-serif}
+.shieldHero small,.numbers div{font-size:12px;color:var(--dim)}
+.shieldToggle{justify-content:space-between;color:white;padding:0 10px}
+.shieldToggle i{flex:none;margin-left:auto;border-radius:16px;background:#495363;padding:3px;width:36px}
+.shieldToggle i:after{display:block;width:15px;height:15px;border-radius:50%;content:"";background:white;transition:transform .18s}
+.shieldToggle[aria-checked=true] i{background:var(--grad)}
+.shieldToggle[aria-checked=true] i:after{transform:translateX(15px);background:#101622}
+.numbers{display:flex;gap:8px}
+.numbers div{border-radius:12px;padding:14px 12px;flex:1;background:#ffffff08}
+.numbers strong{display:block;font:760 20px Manrope;color:white;margin-bottom:4px}
+.muted{line-height:1.55;overflow-wrap:anywhere}
+.game .markGrid button,.game .pinPreview,.game .shieldHero,.game #rail #pinAdd,.game #rail #pins button{border-radius:10px 3px}
+@media(max-height:600px){
+ #rail{gap:3px;padding-bottom:5px}
+ #rail button{height:33px;width:33px}
+ #rail .line{margin:2px 0}
+ #pins{gap:3px}
+}
+

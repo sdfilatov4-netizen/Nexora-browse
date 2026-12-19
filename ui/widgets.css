@@ -1,0 +1,51 @@
+[data-skin=ice] :is(#clock,.clocks,.weekDemo),[data-skin=ice] i{--wa:#c0efff;--wb:#638eff}
+[data-skin=amber] :is(#clock,.clocks,.weekDemo),[data-skin=amber] i{--wa:#ffe4a8;--wb:#ff9158}
+[data-skin=mint] :is(#clock,.clocks,.weekDemo),[data-skin=mint] i{--wa:#b0ffca;--wb:#1ce4cb}
+[data-skin=lilac] :is(#clock,.clocks,.weekDemo),[data-skin=lilac] i{--wa:#fbc2ff;--wb:#a780ff}
+body:not([data-skin=theme]) :is(#clock,.clocks,.weekDemo) .watch{
+ --a:var(--wa);--b:var(--wb);--accent:var(--wa);--grad:linear-gradient(125deg,var(--a),var(--b));
+ --face:color-mix(in srgb,var(--wb) 16%,rgba(7,16,31,var(--alpha,.75)));
+ color:var(--wa)
+}
+#panel .skins{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}
+#panel .skins button{flex-direction:column;gap:7px;padding:4px;height:60px;font-size:11px;border:1px solid transparent;border-radius:10px}
+#panel .skins [aria-pressed=true]{border-color:var(--accent);background:var(--sel)}
+.skins i{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--wa,var(--a)),var(--wb,var(--b)))}
+.skins [data-skin=theme] i{background:var(--grad)}
+#panel .widgetTabs button{font-size:12px;padding:0 2px}
+#panel .clocks button{height:83px;gap:6px;border-radius:13px}
+#panel .clocks .watch{padding:7px 10px;justify-content:center;max-width:100%}
+#panel .clocks .watch time{font-size:18px}
+#clock time,#clock time em{display:inline-block}
+#clock .flip time{display:flex}
+#clock .watch{max-width:305px}
+.sun,.world,.week,.memo,.focusCard{
+ padding:12px 16px;background:var(--face);border-radius:16px;border:1px solid #ffffff24
+}
+.sun{border-radius:24px 24px 8px 8px}
+.dayArc{width:54px;height:30px;color:var(--accent)}
+.clocks .dayArc{width:30px;height:18px}
+.world .away{display:grid;gap:4px;color:var(--accent);border-left:1px solid #ffffff32;padding-left:9px}
+.away b{font:700 18px/1 Manrope}
+.away small{font-size:11px}
+.clocks .away{padding-left:6px;gap:2px}
+.clocks .away b{font-size:12px}
+.clocks .away small{max-width:43px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px}
+.week{gap:4px;padding:9px}
+.week div{display:grid;text-align:center;gap:7px;padding:8px 7px;border-radius:10px}
+.week small{font-size:10px}
+.week .today,.focusDemo button:first-child{background:var(--grad);color:var(--onFill,#081522)}
+.weekDemo,.focusDemo{padding:20px 8px;background:linear-gradient(115deg,var(--sel),#111c2a);border-radius:16px;display:grid;justify-items:center;gap:13px}
+.memo{font:650 14px/1.35 Manrope;overflow-wrap:anywhere;white-space:pre-wrap}
+.memo svg,.focusCard i{color:var(--accent)}
+#panel textarea.field{height:96px;resize:none;background:#ffffff0b}
+.focusDemo strong{font:730 42px/1 Manrope;font-variant-numeric:tabular-nums}
+.focusDemo button{min-width:84px;font-weight:600}
+.focusCard i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#111c2a 56%,transparent 58%),conic-gradient(var(--accent) var(--pct),#ffffff28 0%)}
+.focusCard small{display:block;color:var(--accent);margin-bottom:3px}
+#clock .focusCard time{font-size:25px}
+@media(max-width:980px){
+ #clock .world .stamp,#clock .sun .stamp{display:none}
+ .week div{padding:8px 5px}
+}
+

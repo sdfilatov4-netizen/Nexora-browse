@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>NEXORA</title>
+<style>/* nexora-styles */</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="tint" x2="0.85" y2="1"><stop stop-color="var(--a)"/><stop offset="1" stop-color="var(--b)"/></linearGradient>
+<path id="petal" d="M47 47C24 48 2 48 2 31C2 20 9 16 16 16C16 9 20 2 31 2C48 2 48 24 47 47"/>
+<symbol id="nexora-mark" viewBox="0 0 100 100"><path fill="url(#tint)" d="M15 84V16h17l36 43V16h17v68H68L32 41v43z"/></symbol>
+</defs>
+</svg>
+<nav id="rail">
+<button data-go="new" class="brand" title="Новая вкладка · Ctrl+T"><svg><use href="#nexora-mark"/></svg></button>
+<div class="line"></div>
+<button data-go="home" data-icon="home" title="Стартовая страница"></button>
+<button data-go="bookmarks" data-icon="bookmark" title="Закладки · Ctrl+Shift+O"></button>
+<button data-go="history" data-icon="history" title="История · Ctrl+H"></button>
+<button data-go="downloads" data-icon="download" title="Загрузки · Ctrl+J"></button>
+<div class="line"></div>
+<div id="pins"></div>
+<button id="pinAdd" data-icon="plus" data-go="addPin" title="Добавить сайт на панель"></button>
+<div class="space"></div>
+<button data-go="game" data-icon="game" title="Переключить Game · Ctrl+Shift+G"></button>
+<button data-go="theme" data-icon="palette" title="Оформление"></button>
+<button data-go="settings" data-icon="settings" title="Настройки · Ctrl+,"></button>
+</nav>
+<header>
+<div id="strip">
+<div id="tabs"></div>
+<button id="addTab" data-go="new" data-icon="plus" title="Новая вкладка · Ctrl+T"></button>
+<div id="drag" class="space"></div>
+<div id="windowKeys">
+<button class="sys" data-go="min" data-icon="min" title="Свернуть"></button>
+<button class="sys" data-go="max" data-icon="max" title="Развернуть или восстановить"></button>
+<button class="sys" data-go="quit" data-icon="x" title="Закрыть"></button>
+</div>
+</div>
+<div id="tools">
+<div class="directions">
+<button data-go="back" data-icon="back" title="Назад · Alt+←" disabled></button>
+<button data-go="forward" data-icon="forward" title="Вперёд · Alt+→" disabled></button>
+</div>
+<button data-go="reload" data-icon="refresh" title="Обновить · Ctrl+R"></button>
+<form id="addressForm" autocomplete="off">
+<span id="status"></span>
+<input id="address" placeholder="Поиск или адрес сайта" aria-label="Адресная строка" spellcheck="false">
+<button data-go="shield" id="shield" type="button" title="Блокировка рекламы"></button>
+<button data-go="bookmark" data-icon="star" type="button" title="Добавить в закладки · Ctrl+D"></button>
+</form>
+<button data-go="sidebar" data-icon="sidebar" title="Боковая панель"></button>
+<button data-go="menu" data-icon="menu" title="Меню NEXORA"></button>
+</div>
+<div id="progress"></div>
+</header>
+<main id="start">
+<div id="wall"></div><div id="frame" aria-hidden="true"></div>
+<div id="shade"></div>
+<div id="center">
+<h1><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#nexora-mark"/></svg><span>NEXORA</span></h1>
+<form id="searchForm" autocomplete="off">
+<button id="engine" type="button" title="Выбрать поисковую систему"></button>
+<input id="search" aria-label="Поиск" placeholder="Поиск в интернете или адрес сайта" spellcheck="false">
+<button type="submit" data-icon="search" title="Найти"></button>
+<div id="engines" hidden></div>
+</form>
+<div id="shortcuts"></div>
+</div>
+<footer>
+<button id="clock" data-go="clockStyle" title="Настроить часы"></button>
+<button id="themeBtn" data-go="theme"><span data-icon="tune"></span>Настроить</button>
+</footer>
+</main>
+<aside id="panel" hidden>
+<div class="heading"><h2></h2><button id="panelClose" data-icon="x" title="Закрыть"></button></div>
+<div id="content"></div>
+</aside>
+<div id="toast" role="status"></div>
+<!-- nexora-code -->
+</body></html>
